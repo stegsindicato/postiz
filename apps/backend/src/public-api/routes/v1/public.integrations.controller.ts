@@ -328,7 +328,11 @@ export class PublicIntegrationsController {
       .map((integration) => ({
         id: integration.id,
         name: integration.customName || integration.name,
-        identifier: integration.providerIdentifier,
+        identifier:
+          process.env.POSTIZ_PUBLIC_INSTAGRAM_V3_ALIAS === 'true' &&
+          integration.providerIdentifier === 'instagram-v3'
+            ? 'instagram'
+            : integration.providerIdentifier,
         picture: integration.picture,
         disabled: integration.disabled,
         profile: integration.profile,
