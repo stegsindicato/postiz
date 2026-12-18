@@ -40,6 +40,11 @@ export class IntegrationListTool implements AgentToolInterface {
             name: z.string(),
             picture: z.string(),
             platform: z.string(),
+            disabled: z.boolean(),
+            display: z.string().nullable().optional(),
+            type: z.string().nullable().optional(),
+            customer: z.object({ id: z.string(), name: z.string() }).optional(),
+            reconnectSuggested: z.boolean(),
           })
         ),
       }),
@@ -59,7 +64,13 @@ export class IntegrationListTool implements AgentToolInterface {
               id: p.id,
               disabled: p.disabled,
               picture: p.picture || '/no-picture.jpg',
-              platform: p.providerIdentifier,
+              platform:
+                process.env.POSTIZ_PUBLIC_INSTAGRAM_V3_ALIAS === 'true' &&
+                p.providerIdentifier === 'instagram-v3'
+                  ? 'instagram'
+                  : p.providerIdentifier,
+              // Diagnostic fallback until reconnect suggestions are supported.
+              reconnectSuggested: false,
               display: p.profile,
               type: p.type,
               customer: p.customer
