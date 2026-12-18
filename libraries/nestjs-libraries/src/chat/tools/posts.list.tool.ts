@@ -67,6 +67,7 @@ Each item has an "id", its publish date, state, error (for errored posts), conte
                 .describe(
                   'Curated failure message for errored posts, null otherwise'
                 ),
+              note: z.string().nullable(),
               content: z.string(),
               settings: z
                 .any()
@@ -75,6 +76,7 @@ Each item has an "id", its publish date, state, error (for errored posts), conte
               integrationId: z.string(),
               platform: z.string(),
               integrationName: z.string(),
+              integrationPicture: z.string().nullable(),
             })
           ),
         }),
@@ -100,12 +102,14 @@ Each item has an "id", its publish date, state, error (for errored posts), conte
                 .format('YYYY-MM-DDTHH:mm:ss'),
               state: p.state,
               error: p.error ?? null,
+              note: p.note ?? null,
               content: p.content || '',
               settings: parseSettings(p.settings),
               group: p.group,
               integrationId: p.integration?.id,
               platform: p.integration?.providerIdentifier,
               integrationName: p.integration?.name,
+              integrationPicture: p.integration?.picture || null,
             })),
           },
         };
