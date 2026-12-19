@@ -61,6 +61,39 @@ const getCountryCodeForFlag = (languageCode: string) => {
   return languageCode.toUpperCase();
 };
 
+const LanguageFlag = ({
+  language,
+  style,
+}: {
+  language: string;
+  style: React.CSSProperties;
+}) => {
+  // 'gl' is the Galician language code, not the country code for Greenland.
+  if (language === 'gl') {
+    return (
+      <span
+        role="img"
+        aria-label="Galego"
+        title="Galego"
+        style={{
+          ...style,
+          display: 'inline-block',
+          background:
+            'linear-gradient(45deg, #fff 39%, #58b4dd 39%, #58b4dd 61%, #fff 61%)',
+        }}
+      />
+    );
+  }
+  return (
+    <ReactCountryFlag
+      countryCode={getCountryCodeForFlag(language)}
+      svg
+      style={style}
+      title={language}
+    />
+  );
+};
+
 export const ChangeLanguageComponent = () => {
   const currentLanguage = i18next.resolvedLanguage || fallbackLng;
   const availableLanguages = languages;
@@ -79,6 +112,7 @@ export const ChangeLanguageComponent = () => {
 
   // Function to get language name in its native script
   const getLanguageName = useCallback((code: string) => {
+    if (code === 'gl') return 'Galego';
     try {
       // Use browser's Intl API to get language name in native script
       const displayNames = new Intl.DisplayNames([code], {
@@ -103,14 +137,12 @@ export const ChangeLanguageComponent = () => {
             key={language}
             onClick={() => handleLanguageChange(language)}
           >
-            <ReactCountryFlag
-              countryCode={getCountryCodeForFlag(language)}
-              svg
+            <LanguageFlag
+              language={language}
               style={{
                 width: '1.5em',
                 height: '1.5em',
               }}
-              title={language}
             />
             <Text weight={language === currentLanguage ? 'bold' : 'normal'}>
               {getLanguageName(language)}
@@ -137,9 +169,8 @@ export const LanguageComponent = () => {
       onClick={openModal}
       className="rounded-full overflow-hidden h-[22px] w-[22px] relative cursor-pointer"
     >
-      <ReactCountryFlag
-        countryCode={getCountryCodeForFlag(currentLanguage)}
-        svg
+      <LanguageFlag
+        language={currentLanguage}
         style={{
           width: '22px',
           height: '22px',
@@ -149,7 +180,6 @@ export const LanguageComponent = () => {
           transform: 'translate(-50%, -50%)',
           objectFit: 'cover',
         }}
-        title={currentLanguage}
       />
     </div>
   );

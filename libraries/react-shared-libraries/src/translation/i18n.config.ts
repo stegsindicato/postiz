@@ -6,6 +6,7 @@ export const languages = [
   'zh',
   'fr',
   'es',
+  'gl',
   'pt',
   'de',
   'it',
